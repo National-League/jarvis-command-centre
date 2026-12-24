@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050b16">
+  <title>J.A.R.V.I.S. — Personal AI</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">J</span><span>J.A.R.V.I.S.<small>PERSONAL AI SYSTEM</small></span></a>
+    <div class="status"><i></i> SYSTEM ONLINE <span id="clock">--:--:--</span></div>
+  </header>
+  <main class="command-layout">
+    <section class="command-header"><div>
+      <div class="eyebrow"><span></span> JARVIS COMMAND CENTRE / VERSION 3.0</div>
+      <h1>Good day. <em>Systems at your command.</em></h1>
+      <p class="sub">A unified view of your assistant, approved shortcuts and connected home.</p>
+    </div><div class="system-pill"><i></i><span id="systemState">SYSTEM ONLINE</span></div></section>
+    <section class="metrics">
+      <article class="metric"><small>ASSISTANT</small><strong id="assistantMetric">READY</strong><span>AI conversation</span></article>
+      <article class="metric"><small>VOICE</small><strong id="voiceMetric">STANDBY</strong><span>Wake phrase controls</span></article>
+      <article class="metric"><small>SMART HOME</small><strong id="homeMetric">NOT CONNECTED</strong><span>Home Assistant link</span></article>
+      <article class="metric"><small>LOCAL AGENT</small><strong id="agentMetric">NOT INSTALLED</strong><span>Computer shortcuts</span></article>
+    </section>
+    <div class="dashboard-grid">
+      <section class="panel assistant-panel">
+        <div class="panel-title"><span><b class="live-dot"></b> JARVIS AI CONSOLE</span><button id="clearButton" class="text-button">CLEAR</button></div>
+        <div class="reactor-row"><div class="mini-reactor" id="reactor"><div class="mini-core"></div></div><div>
+          <strong>J.A.R.V.I.S.</strong><p id="listening">AWAITING YOUR COMMAND</p>
+          <button class="mic-button" id="micButton"><span class="mic-icon">🎙</span><span id="micLabel">ENABLE HEY JARVIS</span></button>
+          <p class="hint" id="voiceHint">Keep this page open while wake-word listening is active.</p>
+        </div></div>
+        <div class="messages" id="messages" aria-live="polite"><div class="message assistant"><div class="avatar">J</div><div><small>JARVIS · SYSTEM</small><p>Good day. Command Centre 3.0 is online. How may I assist?</p></div></div></div>
+        <form id="chatForm" class="composer"><input id="userInput" autocomplete="off" placeholder="Ask JARVIS anything..." aria-label="Message JARVIS"><button type="submit" aria-label="Send message">➤</button></form>
+        <div class="voice-settings"><label for="voiceSelect">VOICE</label><select id="voiceSelect" aria-label="Choose JARVIS voice"><option value="auto">British English (automatic)</option></select><label class="memory-toggle"><input type="checkbox" id="memoryToggle" checked> Save chat on this device</label></div>
+      </section>
+      <div class="right-stack">
+        <section class="panel"><div class="panel-title"><span>COMPUTER SHORTCUTS</span><span class="small-status">BROWSER SAFE MODE</span></div>
+          <p class="panel-copy">These shortcuts open websites in a new tab. Directly launching desktop apps requires a separately installed, permission-limited companion on your computer.</p>
+          <div class="shortcut-grid">
+            <a class="shortcut" href="https://www.google.com" target="_blank" rel="noopener"><b>⌕</b><span>SEARCH WEB</span></a>
+            <a class="shortcut" href="https://mail.google.com" target="_blank" rel="noopener"><b>✉</b><span>GMAIL</span></a>
+            <a class="shortcut" href="https://calendar.google.com" target="_blank" rel="noopener"><b>▦</b><span>CALENDAR</span></a>
+            <a class="shortcut" href="https://www.youtube.com" target="_blank" rel="noopener"><b>▷</b><span>YOUTUBE</span></a>
+          </div>
+        </section>
+        <section class="panel home-panel"><div class="panel-title"><span>SMART HOME</span><span class="small-status" id="homeStatus">DISCONNECTED</span></div>
+          <p class="panel-copy">Connect a Home Assistant instance to see only the devices you explicitly allow.</p>
+          <div id="homeDevices" class="device-list"><div class="empty-device">No smart-home connection configured.</div></div>
+          <div class="home-note">Device changes require confirmation. Add your Home Assistant URL, token and entity allowlist to the server's private .env file.</div>
+        </section>
+        <section class="panel activity-panel"><div class="panel-title"><span>ACTIVITY LOG</span><span class="small-status">THIS SESSION</span></div>
+          <div id="activityLog" class="activity-log"><p><i></i> Command Centre initialised.</p><p><i></i> Secure controls are restricted by configuration.</p></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer>J.A.R.V.I.S. WEB INTERFACE <span>·</span> PERSONAL PROJECT <span>·</span> 3.0.0</footer>
+  <script src="/app.js"></script>
+</body>
+</html>
